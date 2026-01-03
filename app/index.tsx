@@ -1,9 +1,39 @@
-import { Text, View } from "react-native";
+import { CircleQuestionMark } from "lucide-react-native";
+import { FlatList, Text, View } from "react-native";
+
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
 
 export default function Index() {
   return (
-    <View>
-      <Text className="text-red-500">Edit app/index.tsx to edit this screen.s</Text>
+    <View className="w-full items-center p-4 gap-8">
+      <View className=" flex-row items-center justify-between gap-4 mt-8">
+        <View className="flex-1 h-20 bg-red-500 rounded-lg items-center justify-center">
+          <Text>Card</Text>
+        </View>
+        <View className="flex-1 h-20 bg-red-500 rounded-lg items-center justify-center">
+          <Text>Card</Text>
+        </View>
+        <View className="flex-1 h-20 bg-red-500 rounded-lg items-center justify-center">
+          <Text>Card</Text>
+        </View>
+      </View>
+      <FlatList
+        data={numbers}
+        numColumns={4}
+        keyExtractor={(item) => item.toString()}
+        columnWrapperStyle={{ gap: 8 }}
+        contentContainerStyle={{ gap: 8, paddingBottom: 16 }}
+        className="w-full mt-8"
+        renderItem={({ item }) => (
+          <View className="flex-1 p-4 bg-blue-500 rounded-xl items-center justify-center">
+            <CircleQuestionMark color="white" size={28} />
+            <Text className="text-white mt-2 font-bold">{item}</Text>
+          </View>
+        )}
+      />
+      <View className="w-full h-20 bg-blue-700 rounded-lg items-center justify-center">
+        <Text className="text-white text-2xl font-bold">New Game</Text>
+      </View>
     </View>
   );
 }
